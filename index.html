@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CCST IT Support — Certiport Practice &amp; Flashcard Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <!-- Top Certiport-style Header -->
+      <header class="cert-header">
+        <div class="cert-header-left">
+          <div class="cert-logo" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="6" fill="#0078D4" />
+              <path d="M7 14.5L11.5 19L21 9.5" stroke="#FFFFFF"
+                stroke-width="2.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h1 id="certTitle" class="cert-title">CCST IT Support</h1>
+            <p class="cert-subtitle">Certiport Testing &amp; Flashcard
+              Environment</p>
+          </div>
+          <select id="bankSelector" class="header-select"
+            aria-label="Select certification exam bank"
+            style="margin-left:8px;">
+            <option value="it_support">CCST IT Support (50)</option>
+            <option value="cybersecurity">CCST Cybersecurity (179)</option>
+          </select>
+        </div>
+
+        <div class="cert-header-center">
+          <div class="mode-switch" role="tablist"
+            aria-label="Study or Exam Mode">
+            <button id="btnModeStudy" class="mode-btn active" role="tab"
+              aria-selected="true"
+              title="Instant feedback, flashcard reveal &amp; mastery tracking">
+              <span class="mode-dot"></span> Flashcard / Study Mode
+            </button>
+            <button id="btnModeExam" class="mode-btn" role="tab"
+              aria-selected="false"
+              title="Timed Certiport exam simulation with score report">
+              <span class="mode-dot"></span> Certiport Exam Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="cert-header-right">
+          <select id="domainFilter" class="header-select"
+            aria-label="Filter by domain">
+            <option value="ALL">All Domains (50)</option>
+          </select>
+          <button id="btnShuffle" class="header-btn"
+            title="Shuffle question order">
+            Shuffle: Off
+          </button>
+          <button id="btnFilterFlagged" class="header-btn"
+            title="Show only flagged / needs review">
+            Flagged Only
+          </button>
+          <button id="btnResetProgress" class="header-btn danger-ghost"
+            title="Clear saved answers and mastery">
+            Reset
+          </button>
+        </div>
+      </header>
+
+      <!-- Secondary Certiport Status Bar -->
+      <div class="cert-subbar">
+        <div class="subbar-left">
+          <span id="questionCounter" class="q-counter">Question 1 of 50</span>
+          <span id="domainBadge" class="badge badge-domain">Domain</span>
+          <span id="typeBadge" class="badge badge-type">Single Choice</span>
+        </div>
+
+        <div class="subbar-right">
+          <div id="studyProgressWrap" class="progress-wrap">
+            <span id="masteryText" class="progress-label">Mastered: 0 /
+              50</span>
+            <div class="progress-track">
+              <div id="masteryBar" class="progress-fill" style="width: 0%">
+              </div>
+            </div>
+          </div>
+
+          <div id="examTimerWrap" class="timer-wrap hidden">
+            <span class="timer-icon" aria-hidden="true">&#9201;</span>
+            <span id="examTimer" class="timer-text">50:00</span>
+          </div>
+
+          <button id="btnFlag" class="flag-btn" aria-pressed="false"
+            title="Mark for Review (Shortcut: F)">
+            <span class="flag-icon">&#9873;</span>
+            <span id="flagLabel">Mark for Review</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Workspace -->
+      <main class="cert-main">
+        <!-- Question Stage -->
+        <section id="questionStage" class="question-card" aria-live="polite">
+          <div class="question-card-header">
+            <h2 id="questionTitle" class="question-title">Loading...</h2>
+            <div id="confidenceTag" class="confidence-pill hidden"></div>
+          </div>
+
+          <div id="questionPrompt" class="question-prompt"></div>
+
+          <!-- Dynamic Interactive Widget Container -->
+          <div id="widgetContainer" class="widget-container"></div>
+
+          <!-- Study Mode Action Bar -->
+          <div id="studyActions" class="study-actions">
+            <div class="study-actions-left">
+              <button id="btnCheckAnswer" class="btn btn-primary">Check
+                Answer</button>
+              <button id="btnRevealAnswer" class="btn btn-secondary">Flip /
+                Reveal Answer</button>
+              <button id="btnClearSelection"
+                class="btn btn-ghost">Clear</button>
+            </div>
+            <div class="study-actions-right">
+              <span class="confidence-label">Confidence:</span>
+              <button id="btnMarkReview" class="btn btn-warn-outline"
+                title="Mark as Needs Review">Needs Review</button>
+              <button id="btnMarkMastered" class="btn btn-success-outline"
+                title="Mark as Mastered">Got It (Mastered)</button>
+            </div>
+          </div>
+
+          <!-- Feedback & Explanation Drawer -->
+          <div id="feedbackBox" class="feedback-box hidden">
+            <div id="feedbackBanner" class="feedback-banner"></div>
+            <div id="correctAnswerSummary" class="correct-summary"></div>
+            <div class="why-box">
+              <span class="why-label">Why:</span>
+              <span id="whyText"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Exam Score Report Stage (hidden unless exam finished) -->
+        <section id="scoreReportStage" class="score-report hidden">
+          <div class="report-header">
+            <div>
+              <span class="report-eyebrow">Certiport Practice Exam Score
+                Report</span>
+              <h2 id="reportHeadline" class="report-headline">Exam Completed
+              </h2>
+            </div>
+            <div id="reportBadge" class="report-status-badge">PASS</div>
+          </div>
+
+          <div class="report-metrics">
+            <div class="metric-card">
+              <div class="metric-label">Scaled Score</div>
+              <div id="reportScaledScore" class="metric-value">0 / 1000</div>
+              <div class="metric-sub">Passing score: 700</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Correct Answers</div>
+              <div id="reportRawScore" class="metric-value">0 / 50</div>
+              <div id="reportPercent" class="metric-sub">0%</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Time Used</div>
+              <div id="reportTimeUsed" class="metric-value">00:00</div>
+              <div class="metric-sub">50:00 limit</div>
+            </div>
+          </div>
+
+          <h3 class="report-section-title">Performance by Domain</h3>
+          <div id="domainBreakdown" class="domain-breakdown"></div>
+
+          <div class="report-actions">
+            <button id="btnReviewAll" class="btn btn-primary">Review All
+              Questions</button>
+            <button id="btnReviewMissed" class="btn btn-secondary">Review Missed
+              Only</button>
+            <button id="btnRetakeExam" class="btn btn-ghost">Retake
+              Exam</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Certiport Navigation Bar -->
+      <footer class="cert-footer">
+        <div class="footer-left">
+          <button id="btnPrev" class="nav-btn">&larr; Previous</button>
+          <button id="btnSummary" class="nav-btn nav-btn-outline">Summary
+            Grid</button>
+        </div>
+
+        <div class="footer-center">
+          <span class="shortcut-hint">Shortcuts: &larr;/&rarr; Navigate &bull; F
+            Flag &bull; Enter Check/Reveal</span>
+        </div>
+
+        <div class="footer-right">
+          <button id="btnNext" class="nav-btn nav-btn-primary">Next
+            &rarr;</button>
+          <button id="btnFinishExam"
+            class="nav-btn nav-btn-finish hidden">Finish Exam</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Certiport Summary Grid Modal -->
+    <div id="summaryModal" class="modal-backdrop hidden" role="dialog"
+      aria-modal="true" aria-labelledby="summaryModalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="summaryModalTitle">Item Summary</h2>
+            <p class="modal-sub">Click any item number to jump directly to it.
+            </p>
+          </div>
+          <button id="btnCloseSummary" class="modal-close"
+            aria-label="Close">&times;</button>
+        </div>
+        <div class="summary-legend">
+          <span><i class="dot dot-current"></i> Current</span>
+          <span><i class="dot dot-answered"></i> Answered</span>
+          <span><i class="dot dot-unanswered"></i> Unanswered</span>
+          <span><i class="dot dot-flagged"></i> Marked for Review</span>
+          <span><i class="dot dot-mastered"></i> Mastered</span>
+        </div>
+        <div id="summaryGrid" class="summary-grid"></div>
+        <div class="modal-footer">
+          <button id="btnCloseSummaryBottom"
+            class="btn btn-secondary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="questions_itsupport.js"></script>
+    <script src="questions_cybersecurity.js"></script>
+    <script src="app.js"></script>
+  </body>
+
+</html>
