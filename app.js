@@ -13,6 +13,21 @@
       storageKey: "ccst_cybersecurity_state_v1",
       getQuestions: () => window.CYBERSECURITY_BANK || [],
     },
+    ias: {
+      title: "Information Security & Assurance",
+      storageKey: "final_ias_state_v1",
+      getQuestions: () => window.IAS_BANK || [],
+    },
+    sia: {
+      title: "System Architecture & Integration",
+      storageKey: "final_sia_state_v1",
+      getQuestions: () => window.SIA_BANK || [],
+    },
+    spi: {
+      title: "Social & Professional Issues",
+      storageKey: "final_spi_state_v1",
+      getQuestions: () => window.SPI_BANK || [],
+    },
   };
 
   let currentBankId = localStorage.getItem("ccst_active_bank") || "it_support";
@@ -258,7 +273,18 @@
     }
   }
 
+  function hasAnswerKey(q) {
+    if (q.type === "single" || q.type === "ticket_cards" || q.type === "visual_permissions") {
+      return typeof q.answer === "number";
+    }
+    if (q.type === "multi") {
+      return Array.isArray(q.answer) && q.answer.length > 0;
+    }
+    return true;
+  }
+
   function gradeQuestion(q, ans) {
+    if (!hasAnswerKey(q)) return false;
     if (ans === undefined || ans === null) return false;
     switch (q.type) {
       case "single":
@@ -295,6 +321,9 @@
   }
 
   function formatCorrectAnswer(q) {
+    if (!hasAnswerKey(q)) {
+      return "No answer key was marked in the exported bank for this item.";
+    }
     switch (q.type) {
       case "single":
         return q.choices[q.answer];
@@ -450,7 +479,7 @@
         label.className = "choice-item";
         const selected = state.answers[q.id] === idx;
         if (selected) label.classList.add("selected");
-        if (showResult) {
+        if (showResult && hasAnswerKey(q)) {
           if (idx === q.answer) label.classList.add("correct-highlight");
           else if (selected) label.classList.add("wrong-highlight");
         }
@@ -1216,7 +1245,11 @@
   el.btnCheckAnswer.addEventListener("click", () => {
     const q = getCurrentQuestion();
     if (!q) return;
-    state.checked[q.id] = gradeQuestion(q, state.answers[q.id]) ? "correct" : "wrong";
+    if (!hasAnswerKey(q)) {
+      state.checked[q.id] = "revealed";
+    } else {
+      state.checked[q.id] = gradeQuestion(q, state.answers[q.id]) ? "correct" : "wrong";
+    }
     render();
   });
 
@@ -1240,8 +1273,15 @@
   el.btnMarkMastered.addEventListener("click", () => {
     const q = getCurrentQuestion();
     if (!q) return;
-    state.confidence[q.id] = state.confidence[q.id] === "mastered" ? undefined : "mastered";
-    if (!state.confidence[q.id]) delete state.confidence[q.id];
+    const wasMastered = state.confidence[q.id] === "mastered";
+    if (wasMastered) {
+      delete state.confidence[q.id];
+    } else {
+      state.confidence[q.id] = "mastered";
+      if (state.currentIndex < state.filteredIds.length - 1) {
+        state.currentIndex++;
+      }
+    }
     saveState();
     render();
   });
