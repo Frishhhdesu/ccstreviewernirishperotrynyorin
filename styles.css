@@ -36,6 +36,8 @@ html, body {
   color: var(--text-primary);
   line-height: 1.5;
   min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 .hidden {
@@ -46,6 +48,8 @@ html, body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
 }
 
 /* Header */
@@ -65,6 +69,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .cert-title {
@@ -137,6 +142,7 @@ html, body {
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
+  max-width: 100%;
 }
 
 .header-select option {
@@ -285,6 +291,7 @@ html, body {
 
 .question-card, .score-report {
   width: 100%;
+  min-width: 0;
   max-width: 940px;
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -338,6 +345,8 @@ html, body {
 
 .widget-container {
   margin-bottom: 22px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Standard Choice Rows */
@@ -637,6 +646,7 @@ html, body {
   font-weight: 600;
   color: var(--cert-navy);
   margin: 0 4px;
+  max-width: 100%;
 }
 
 .inline-select.select-correct {
@@ -1329,4 +1339,339 @@ html, body {
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: flex-end;
+}
+
+/* Mobile & Small Screen Responsive Styles */
+@media (max-width: 768px) {
+  .cert-header {
+    padding: 12px 14px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cert-header-left {
+    gap: 10px;
+  }
+
+  .cert-title {
+    font-size: 1.05rem;
+  }
+
+  .cert-subtitle {
+    font-size: 0.75rem;
+  }
+
+  #bankSelector {
+    width: 100%;
+    flex: 1 1 100%;
+    font-size: 1rem;
+    padding: 9px 12px;
+    min-height: 42px;
+  }
+
+  .cert-header-center {
+    width: 100%;
+  }
+
+  .mode-switch {
+    display: flex;
+    width: 100%;
+  }
+
+  .mode-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.84rem;
+    min-height: 40px;
+    text-align: center;
+  }
+
+  .cert-header-right {
+    width: 100%;
+    gap: 8px;
+  }
+
+  #domainFilter {
+    flex: 1 1 100%;
+    width: 100%;
+    font-size: 1rem;
+    padding: 9px 12px;
+    min-height: 42px;
+  }
+
+  .cert-header-right .header-btn {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+    min-height: 40px;
+    text-align: center;
+  }
+
+  /* Subbar */
+  .cert-subbar {
+    padding: 10px 14px;
+    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .subbar-left {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .q-counter {
+    font-size: 0.98rem;
+  }
+
+  .badge {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+  }
+
+  .subbar-right {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .progress-track {
+    width: 90px;
+  }
+
+  .flag-btn {
+    padding: 7px 12px;
+    font-size: 0.86rem;
+    min-height: 38px;
+  }
+
+  /* Main Workspace & Card */
+  .cert-main {
+    padding: 12px 10px;
+  }
+
+  .question-card, .score-report {
+    padding: 18px 14px;
+    border-radius: 8px;
+  }
+
+  .question-card-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .question-title {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .question-prompt {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  /* Choices */
+  .choice-list {
+    gap: 10px;
+  }
+
+  .choice-item {
+    padding: 13px 12px;
+    gap: 12px;
+    min-height: 48px;
+    align-items: center;
+  }
+
+  .choice-item input {
+    width: 20px;
+    height: 20px;
+    margin-top: 0;
+  }
+
+  .choice-text {
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .ticket-card {
+    padding: 13px 12px;
+  }
+
+  .ticket-body {
+    font-size: 0.92rem;
+  }
+
+  /* Tables & Interactive Widgets */
+  .widget-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cert-table th,
+  .cert-table td {
+    width: auto !important;
+    padding: 10px 10px;
+    font-size: 0.9rem;
+  }
+
+  .tf-pills {
+    display: flex;
+    gap: 6px;
+  }
+
+  .tf-pill {
+    padding: 8px 12px;
+    font-size: 0.86rem;
+    min-height: 38px;
+  }
+
+  .match-select {
+    min-width: 140px;
+    width: 100%;
+    font-size: 1rem;
+    padding: 8px 10px;
+    min-height: 42px;
+  }
+
+  .dropdown-sentence-box {
+    padding: 14px 12px;
+  }
+
+  .sentence-line {
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .inline-select {
+    font-size: 1rem;
+    padding: 6px 10px;
+    margin: 4px 2px;
+    min-height: 38px;
+  }
+
+  .display-sim {
+    padding: 12px;
+  }
+
+  .monitor-box {
+    width: 110px;
+    height: 70px;
+  }
+
+  .tm-mock-row {
+    font-size: 0.78rem;
+    padding: 6px 6px;
+  }
+
+  /* Study Actions */
+  .study-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .study-actions-left,
+  .study-actions-right {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .study-actions-left .btn,
+  .study-actions-right .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    font-size: 0.92rem;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .confidence-label {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+
+  .feedback-banner,
+  .correct-summary,
+  .why-box {
+    font-size: 0.95rem;
+  }
+
+  /* Score Report */
+  .report-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .report-headline {
+    font-size: 1.25rem;
+  }
+
+  .report-actions .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  /* Footer */
+  .cert-footer {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .footer-center {
+    display: none;
+  }
+
+  .footer-left,
+  .footer-right {
+    gap: 8px;
+  }
+
+  .nav-btn {
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    min-height: 44px;
+  }
+
+  /* Summary Modal */
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-card {
+    max-height: 90vh;
+  }
+
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .summary-legend {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .summary-grid {
+    padding: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mode-btn {
+    font-size: 0.78rem;
+    padding: 8px 6px;
+    gap: 4px;
+  }
+
+  .cert-footer {
+    justify-content: space-between;
+  }
+
+  .nav-btn {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
 }
